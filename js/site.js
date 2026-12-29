@@ -56,7 +56,7 @@
   // every page: the notable buttons get a hover sound and a click sound (the itch and Steam buttons their game's own)
   {
     const btn = $('[data-sound]'); let on = localStorage.getItem('sound') !== 'off', awake = false; const bank = {};
-    const label = () => { if (!btn) return; btn.textContent = 'Sound: ' + (on ? 'On' : 'Off'); btn.setAttribute('aria-pressed', on); };
+    const label = () => { if (!btn) return; (btn.querySelector('span') || btn).textContent = 'Sound: ' + (on ? 'On' : 'Off'); btn.setAttribute('aria-pressed', on); };
     const wake = () => { awake = true; }; addEventListener('pointerdown', wake); addEventListener('keydown', wake);
     const sfx = (k) => { if (!on || !awake) return; const a = (bank[k] ||= new Audio(`${base}media/sound/${k}.mp3`)).cloneNode(); a.volume = .5; a.play().catch(() => {}); };
     if (btn) btn.addEventListener('click', () => { on = !on; localStorage.setItem('sound', on ? 'on' : 'off'); label(); });
@@ -69,7 +69,7 @@
   const box = document.getElementById('view');
   if (box) {
     const img = box.querySelector('img'), cap = box.querySelector('p'); let set = [], at = 0;
-    const show = (i) => { at = (i + set.length) % set.length; img.src = set[at].href; img.alt = cap.textContent = set[at].querySelector('img').alt; };
+    const show = (i) => { at = (i + set.length) % set.length; img.src = set[at].href; img.alt = set[at].querySelector('img').alt; };
     root.addEventListener('click', (e) => { const a = e.target.closest('a.zoom'); if (!a) return; e.preventDefault(); set = [...a.closest('[data-set]').querySelectorAll('a.zoom')]; show(set.indexOf(a)); box.showModal(); });
     box.addEventListener('click', (e) => { const go = e.target.closest('[data-go]'); if (go) show(at + +go.dataset.go); else if (e.target !== img) box.close(); });
     box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
