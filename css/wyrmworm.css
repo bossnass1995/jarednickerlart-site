@@ -1,0 +1,11 @@
+/* WyrmWorm: the itch page's dark teal paper with the red and royal blue zigzags; each world opens on its own scenery */
+.wyrmworm{background:#0d191c}
+.wyrmworm a:not(.btn):not(.nav a){color:#ffb648}
+.red{background:#e5304f;color:#fff}.blue{background:#1a4fd0;color:#fff}
+.trail{display:block;width:100%;aspect-ratio:16/9}
+.cityart{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px 60px;align-items:center}
+.cityart img{display:block;width:100%}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 34px;list-style:none;margin:0;padding:0}
+.story li{border-top:5px solid #e5304f;padding-top:16px}.story li:nth-child(even){border-color:#1a63f0}.story b{display:block;color:#fff;font-size:1.15em;margin-bottom:4px}.story li{color:#c9d3d4}
+@media(max-width:900px){.cityart{grid-template-columns:1fr}.story{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.story{grid-template-columns:1fr}}
