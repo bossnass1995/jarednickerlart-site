@@ -73,3 +73,5 @@ a{color:#ffb648}a:hover{color:#ffd998}
 @media(max-aspect-ratio:11/10),(max-width:899px){.spl{grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vh,48px)}.cats{grid-template-rows:auto repeat(2,clamp(170px,17.5vh,420px))}.who .wA{flex:none;height:clamp(230px,30vh,620px)}.np{padding-top:calc(clamp(104px,21vw,260px)*.3)}}
 /* room for the art tile: the bio runs the column's width, the slides favour their upper part */
 .who{gap:clamp(12px,2vh,28px);padding-top:clamp(4px,1.5vh,24px)}.bio{max-width:none}.who .go{padding-bottom:0}.wA .fr>img{object-position:50% 22%}
+/* the splash's content is never wider than 1.4x the screen's height: centred on ultrawide, slightly narrower on 16:9 */
+@media(min-aspect-ratio:11/10) and (min-width:900px){.spl{padding-inline:max(clamp(40px,8.2vw,210px),calc((100vw - 140vh)/2))}}

@@ -159,3 +159,5 @@ a.zoom{display:block;cursor:zoom-in}
 .sb{--g:clamp(40px,4.8vw,100px)}.w_space .bds,.w_city .bds{align-items:flex-end;row-gap:clamp(110px,10vw,210px);z-index:0}
 .w_space{--gl:url(../media/img/space_ground.webp) 50% 0/auto clamp(200px,19vw,380px)}.w_city{--gl:url(../media/img/city_ground.webp) 50% 0/auto clamp(150px,15vw,300px)}
 @media(max-width:700px){.w_space .bds,.w_city .bds{row-gap:130px}}
+/* ultrawide: the menu bar's ends stay within 2x the screen's height */
+.nav{padding-inline:max(clamp(16px,3vw,40px),calc((100vw - 200vh)/2))}
