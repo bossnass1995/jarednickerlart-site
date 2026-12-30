@@ -32,14 +32,14 @@
   addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); addEventListener('load', kick); calm.addEventListener('change', kick);
   frame(); frame();
 
-  // ---- videos: loaded near the screen, playing only on it; with reduced motion they wait for a press
+  // ---- videos: loaded near the screen, playing only on it;
   const play = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
   const load = (v) => { if (!v.src) v.src = v.dataset.src; };
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }), { rootMargin: '700px 0px' });
-  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !calm.matches) { load(e.target); play(e.target); } else e.target.pause(); }), { threshold: .15 });
-  for (const v of all('video[data-src]')) { near.observe(v); seen.observe(v); if (calm.matches) v.controls = true; }
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); play(e.target); } else e.target.pause(); }), { threshold: .15 });
+  for (const v of all('video[data-src]')) { near.observe(v); seen.observe(v); }
   for (const v of all('video[data-hover]')) {
-    const w = v.closest('a'), on = () => { if (calm.matches) return; if (!v.src) v.src = v.dataset.hover; play(v); }, off = () => v.pause();
+    const w = v.closest('a'), on = () => { if (!v.src) v.src = v.dataset.hover; play(v); }, off = () => v.pause();
     w.addEventListener('pointerenter', on); w.addEventListener('focus', on); w.addEventListener('pointerleave', off); w.addEventListener('blur', off);
   }
 
