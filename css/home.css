@@ -80,3 +80,5 @@ a{color:#ffb648}a:hover{color:#ffd998}
 .cats{grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto}
 .cats .gd{margin:calc(clamp(12px,2.2vh,28px)*-.45) 0 clamp(2px,1vh,14px);font-size:clamp(15px,1.05vw,24px);line-height:1.4;color:#dbe4e2}
 @media(max-aspect-ratio:11/10),(max-width:899px){.cats{grid-template-rows:auto clamp(170px,17.5vh,420px) auto clamp(170px,17.5vh,420px) auto}.cats .gd{font-size:clamp(16px,2.1vw,28px)}}
+/* the game logos keep the width they had in the wider tiles (64% of a 1.19x wider tile) */
+@media(min-aspect-ratio:11/10) and (min-width:900px){.cats .fr>.lg{width:77%;height:86%}}
