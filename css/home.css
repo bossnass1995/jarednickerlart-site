@@ -43,5 +43,8 @@ a{color:#ffb648}a:hover{color:#ffd998}
 @media(min-width:1900px){.nave{zoom:1.1}.rt{font-size:21px!important}}
 .go a,.go button{display:inline-flex;align-items:center;gap:9px}.go svg{width:22px;height:22px;flex:none}.go button[aria-pressed=true] .x,.go button[aria-pressed=false] .w{display:none}
 
-/* what each splash tile is: Game or Art Portfolio */
-.win .tg{position:absolute;left:0;top:0;z-index:3;padding:.5em .9em .45em;background:rgba(4,8,11,.82);color:#efe6d2;font-weight:800;font-size:clamp(11px,.72vw,16px);letter-spacing:.16em;text-transform:uppercase;line-height:1}
+/* the tile column in two labelled groups: Games, then the name's divider line, then Art Portfolio */
+.cats{grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto minmax(0,1fr)}
+.cats .sh{margin:0;font-family:inherit;font-weight:600;font-size:clamp(12px,.95vw,20px);line-height:1;letter-spacing:.3em;text-transform:uppercase;color:#9aa5a3;text-align:center}
+.cats .sh.dv:before{content:"";display:block;height:2px;margin:clamp(2px,.6vh,10px) 0 clamp(12px,2.2vh,28px);background:linear-gradient(90deg,transparent,#c98a3c 16%,#c98a3c 84%,transparent)}
+@media(max-aspect-ratio:11/10),(max-width:899px){.cats{grid-template-rows:auto repeat(2,clamp(170px,17.5vh,420px)) auto clamp(170px,17.5vh,420px)}}
