@@ -56,11 +56,11 @@
   // every page: the notable buttons get a hover sound and a click sound (the itch and Steam buttons their game's own)
   {
     const btn = $('[data-sound]'); let on = localStorage.getItem('sound') !== 'off', awake = false; const bank = {};
-    const label = () => { if (!btn) return; (btn.querySelector('span') || btn).textContent = 'Sound: ' + (on ? 'On' : 'Off'); btn.setAttribute('aria-pressed', on); };
+    const label = () => { if (!btn) return; (btn.querySelector('span') || btn).textContent = on ? 'On' : 'Off'; btn.setAttribute('aria-pressed', on); };
     const wake = () => { awake = true; }; addEventListener('pointerdown', wake); addEventListener('keydown', wake);
     const sfx = (k) => { if (!on || !awake) return; const a = (bank[k] ||= new Audio(`${base}media/sound/${k}.mp3`)).cloneNode(); a.volume = .5; a.play().catch(() => {}); };
     if (btn) btn.addEventListener('click', () => { on = !on; localStorage.setItem('sound', on ? 'on' : 'off'); label(); });
-    for (const [q, k] of [['.pt', 'gj'], ['.wl', 'ww'], ['.links a, .btn, #ab a', 'ui']]) for (const e of all(q)) e.dataset.snd ||= k;
+    for (const [q, k] of [['.pt', 'gj'], ['.wl', 'ww'], ['.links a, .btn, #ab a, .go .ib', 'ui']]) for (const e of all(q)) e.dataset.snd ||= k;
     for (const e of all('[data-snd]')) { e.addEventListener('pointerenter', () => sfx(e.dataset.snd)); e.addEventListener('click', () => sfx(e.dataset.snd + 'c')); }
     label();
   }
