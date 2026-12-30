@@ -62,3 +62,14 @@ a{color:#ffb648}a:hover{color:#ffd998}
 .who{justify-content:flex-start;padding-top:clamp(8px,3vh,44px)}.who .go{margin-top:auto;padding-bottom:clamp(4px,2vh,30px)}
 .home .nav .hm{font:400 26px/1 GravecutCaps,sans-serif;letter-spacing:.02em;word-spacing:-.12em;text-transform:uppercase;color:#d9d1bd}
 @media(max-width:759px){.home .nav .hm{font-size:20px}}
+
+/* the art portfolio tile fills the left column between the bio and the link row; the right column is the two games */
+.spl{grid-template-columns:minmax(0,1.5fr) minmax(0,.78fr);gap:clamp(40px,5vw,120px)}
+.cats{grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+.who .sh{margin:0;font-family:inherit;font-weight:600;font-size:clamp(12px,.95vw,20px);line-height:1;letter-spacing:.3em;text-transform:uppercase;color:#9aa5a3}
+.who .wA{flex:1 1 0;min-height:200px}.who .go{margin-top:0}
+/* the name beside the arch's shoulder, not its base */
+.me{align-items:flex-start}.np{padding:calc(min(12.5vw,25vh)*.3) 0 0}
+@media(max-aspect-ratio:11/10),(max-width:899px){.spl{grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vh,48px)}.cats{grid-template-rows:auto repeat(2,clamp(170px,17.5vh,420px))}.who .wA{flex:none;height:clamp(230px,30vh,620px)}.np{padding-top:calc(clamp(104px,21vw,260px)*.3)}}
+/* room for the art tile: the bio runs the column's width, the slides favour their upper part */
+.who{gap:clamp(12px,2vh,28px);padding-top:clamp(4px,1.5vh,24px)}.bio{max-width:none}.who .go{padding-bottom:0}.wA .fr>img{object-position:50% 22%}
