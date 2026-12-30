@@ -57,3 +57,8 @@ a{color:#ffb648}a:hover{color:#ffd998}
 .np h1{font-family:GravecutCaps,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;word-spacing:-.12em;font-size:clamp(26px,3.15vw,78px)}
 @media(max-aspect-ratio:11/10),(max-width:899px){.np h1{font-size:clamp(20px,5.1vw,66px)}}
 .spl .hl:after,.spl .hr:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0,rgba(0,0,0,.88) 30%,rgba(0,0,0,.4) 68%,transparent)}.spl .hr:after{scale:-1 1}
+
+/* no studio logo: the portrait and name sit at the top, the link row at the bottom, the space between left empty */
+.who{justify-content:flex-start;padding-top:clamp(8px,3vh,44px)}.who .go{margin-top:auto;padding-bottom:clamp(4px,2vh,30px)}
+.home .nav .hm{font:400 26px/1 GravecutCaps,sans-serif;letter-spacing:.02em;word-spacing:-.12em;text-transform:uppercase;color:#d9d1bd}
+@media(max-width:759px){.home .nav .hm{font-size:20px}}
