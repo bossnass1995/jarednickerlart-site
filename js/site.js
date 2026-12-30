@@ -1,4 +1,4 @@
-// Scroll motion, the splash's art slideshow, hover sounds, videos that play only on screen, and the full-size art view.
+// Scroll motion, the splash's art slideshow, videos that play only on screen, and the full-size art view.
 (() => {
   const root = document.getElementById('page');
   const base = document.documentElement.dataset.root || '';
@@ -51,18 +51,6 @@
     const move = (e) => { fill(); const r = box.getBoundingClientRect(); show(Math.max(0, Math.min(im.length - 1, Math.floor((e.clientX - r.left) / r.width * im.length)))); };
     box.addEventListener('pointerenter', fill); box.addEventListener('pointermove', move); box.addEventListener('pointerleave', () => show(0));
     box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); fill(); show((at + d + im.length) % im.length); } });
-  }
-
-  // every page: the notable buttons get a hover sound and a click sound (the itch and Steam buttons their game's own)
-  {
-    const btn = $('[data-sound]'); let on = localStorage.getItem('sound') !== 'off', awake = false; const bank = {};
-    const label = () => { if (!btn) return; (btn.querySelector('span') || btn).textContent = on ? 'On' : 'Off'; btn.setAttribute('aria-pressed', on); };
-    const wake = () => { awake = true; }; addEventListener('pointerdown', wake); addEventListener('keydown', wake);
-    const sfx = (k) => { if (!on || !awake) return; const a = (bank[k] ||= new Audio(`${base}media/sound/${k}.mp3`)).cloneNode(); a.volume = .5; a.play().catch(() => {}); };
-    if (btn) btn.addEventListener('click', () => { on = !on; localStorage.setItem('sound', on ? 'on' : 'off'); label(); });
-    for (const [q, k] of [['.pt', 'gj'], ['.wl', 'ww'], ['.links a, .btn, #ab a, .go .ib', 'ui']]) for (const e of all(q)) e.dataset.snd ||= k;
-    for (const e of all('[data-snd]')) { e.addEventListener('pointerenter', () => sfx(e.dataset.snd)); e.addEventListener('click', () => sfx(e.dataset.snd + 'c')); }
-    label();
   }
 
   // ---- full-size view: every .zoom link, arrow keys walk its own gallery
