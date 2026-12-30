@@ -75,3 +75,8 @@ a{color:#ffb648}a:hover{color:#ffd998}
 .who{gap:clamp(12px,2vh,28px);padding-top:clamp(4px,1.5vh,24px)}.bio{max-width:none}.who .go{padding-bottom:0}.wA .fr>img{object-position:50% 22%}
 /* the splash's content is never wider than 1.4x the screen's height: centred on ultrawide, slightly narrower on 16:9 */
 @media(min-aspect-ratio:11/10) and (min-width:900px){.spl{padding-inline:max(clamp(40px,8.2vw,210px),calc((100vw - 140vh)/2))}}
+
+/* each game's summary sits under its tile; the tiles share what height is left */
+.cats{grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto}
+.cats .gd{margin:calc(clamp(12px,2.2vh,28px)*-.45) 0 clamp(2px,1vh,14px);font-size:clamp(15px,1.05vw,24px);line-height:1.4;color:#dbe4e2}
+@media(max-aspect-ratio:11/10),(max-width:899px){.cats{grid-template-rows:auto clamp(170px,17.5vh,420px) auto clamp(170px,17.5vh,420px) auto}.cats .gd{font-size:clamp(16px,2.1vw,28px)}}
