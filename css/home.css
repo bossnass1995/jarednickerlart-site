@@ -53,3 +53,6 @@ a{color:#ffb648}a:hover{color:#ffd998}
 .spl .hl{background-image:url(../media/img/strip_l_gold.webp)}.spl .hr{background-image:url(../media/img/strip_r_gold.webp)}
 /* the splash's link row: Contact, the three profile links as icon buttons, then Sound */
 .go{flex-wrap:wrap;gap:14px 18px}.go .ibs{display:inline-flex;gap:8px}.go .ib{width:44px;height:44px;justify-content:center;color:#ffb648;border:1px solid rgba(255,255,255,.3);transition:translate .15s,background .15s}.go .ib:hover,.go .ib:focus-visible{translate:0 -2px;background:#101417}.go .ib svg{width:24px;height:24px}
+/* the name in the tall caps face (GravecutCaps = Gravecut Slab Tall Caps), sized to span about the width it had */
+.np h1{font-family:GravecutCaps,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;word-spacing:-.12em;font-size:clamp(26px,3.15vw,78px)}
+@media(max-aspect-ratio:11/10),(max-width:899px){.np h1{font-size:clamp(20px,5.1vw,66px)}}
